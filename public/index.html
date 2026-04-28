@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Semáforo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚦 Controle de Semáforo Arduino</h1>
+            <p>Interface web para gerenciar o semáforo inteligente</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Painel de Conexão -->
+            <section class="panel connection-panel">
+                <h2>Conexão</h2>
+                <div class="status-indicator">
+                    <div id="statusLight" class="status-light disconnected"></div>
+                    <span id="statusText">Desconectado</span>
+                </div>
+
+                <div class="port-selector">
+                    <label for="portSelect">Selecionar Porta COM:</label>
+                    <select id="portSelect">
+                        <option value="">Carregando portas...</option>
+                    </select>
+                    <button id="connectBtn" class="btn btn-primary">Conectar</button>
+                    <button id="disconnectBtn" class="btn btn-danger" disabled>Desconectar</button>
+                </div>
+
+                <div id="connectedPortInfo" class="port-info" style="display: none;">
+                    <p>Conectado em: <strong id="connectedPort"></strong></p>
+                </div>
+            </section>
+
+            <!-- Visualizador do Semáforo -->
+            <section class="panel traffic-light-panel">
+                <h2>Estado do Semáforo</h2>
+                
+                <div class="traffic-light-container">
+                    <!-- Semáforo para Carros -->
+                    <div class="traffic-light cars">
+                        <h3>Carros</h3>
+                        <div class="light-group">
+                            <div id="carGreen" class="light green">
+                                <span>Verde</span>
+                            </div>
+                            <div id="carYellow" class="light yellow">
+                                <span>Amarelo</span>
+                            </div>
+                            <div id="carRed" class="light red">
+                                <span>Vermelho</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semáforo para Pedestres -->
+                    <div class="traffic-light pedestrians">
+                        <h3>Pedestres</h3>
+                        <div class="light-group pedestrian">
+                            <div id="pedGreen" class="light green">
+                                <span>✓</span>
+                            </div>
+                            <div id="pedRed" class="light red">
+                                <span>✕</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-display">
+                    <h4>Estado Atual:</h4>
+                    <p id="currentState">--</p>
+                </div>
+            </section>
+
+            <!-- Controles -->
+            <section class="panel controls-panel">
+                <h2>Controles</h2>
+                
+                <div class="control-group">
+                    <h3>Solicitar Travessia de Pedestres</h3>
+                    <button id="requestCrossingBtn" class="btn btn-secondary btn-large" disabled>
+                        🚶 Solicitar Travessia
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <h3>Comandos Customizados</h3>
+                    <div class="custom-command">
+                        <input type="text" id="commandInput" placeholder="Digite um comando..." disabled>
+                        <button id="sendCommandBtn" class="btn btn-secondary" disabled>Enviar</button>
+                    </div>
+                </div>
+
+                <div class="command-info">
+                    <h4>Comandos Disponíveis:</h4>
+                    <ul>
+                        <li><code>PEDESTRE</code> - Solicita travessia de pedestres</li>
+                        <li><code>RESET</code> - Reseta o semáforo</li>
+                        <li><code>STATUS</code> - Solicita status atual</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Log -->
+            <section class="panel log-panel">
+                <h2>Log de Atividades</h2>
+                <div id="logContainer" class="log-container">
+                    <p class="log-entry system">Sistema iniciado</p>
+                </div>
+                <button id="clearLogBtn" class="btn btn-small">Limpar Log</button>
+            </section>
+        </div>
+
+        <footer>
+            <p>Semáforo Inteligente v1.0 | Arduino + Node.js/Express</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
