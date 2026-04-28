@@ -1,0 +1,19 @@
+# requirements.txt
+# Dependências do projeto LED Controller
+
+# Para Raspberry Pi (GPIO)
+RPi.GPIO==0.7.0; platform_machine == "armv7l"
+
+# Para comunicação Serial com Arduino
+pyserial==3.4
+
+# Para interface gráfica
+# tkinter já vem com Python (nenhum pacote necessário)
+
+# Para testes (opcional)
+pytest==7.2.0
+pytest-cov==4.0.0
+
+# Para desenvolvimento (opcional)
+black==23.1.0  # Formatação de código
+flake8==6.0.0  # Linting
