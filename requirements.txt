@@ -7,6 +7,9 @@ RPi.GPIO==0.7.0; platform_machine == "armv7l"
 # Para comunicação Serial com Arduino
 pyserial==3.4
 
+# Para sincronizar a interface com MQTT
+paho-mqtt==2.1.0
+
 # Para interface gráfica
 # tkinter já vem com Python (nenhum pacote necessário)
 
